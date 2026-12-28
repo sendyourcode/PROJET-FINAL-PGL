@@ -135,6 +135,9 @@ def select_period(snapshot: Snapshot, window: str) -> Comparison:
     for item in series:
         if abs(item.values[-1] - 100 - item.performance) > 0.011:
             raise SnapshotError(f"Performance incohérente pour {item.symbol}.")
-        if item.gap is not None and abs(item.performance - benchmark - item.gap) > 0.016:
+        if (
+            item.gap is not None
+            and abs(item.performance - benchmark - item.gap) > 0.016
+        ):
             raise SnapshotError(f"Écart au S&P 500 incohérent pour {item.symbol}.")
     return Comparison(dates, series)
