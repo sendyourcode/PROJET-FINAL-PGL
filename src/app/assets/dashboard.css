@@ -1,0 +1,223 @@
+:root {
+  color-scheme: light;
+  color: #102640;
+  background: #eef4fa;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  border-radius: 20px;
+  padding: 24px 32px 28px;
+  color: white;
+  background: linear-gradient(115deg, #112540 0%, #153f65 100%);
+}
+
+.brand {
+  color: #a8d6ff;
+  font-size: 0.92rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.hero h1 {
+  margin: 8px 0 0;
+  font-size: clamp(1.55rem, 4vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.dashboard {
+  margin-top: 22px;
+}
+
+.period-selector {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+
+.period-selector legend {
+  float: left;
+  align-self: center;
+  margin: 0 14px 0 0;
+  padding: 6px 0;
+  font-weight: 700;
+}
+
+.period-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.period-option {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #c7d6e8;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.period-option:has(input:checked) {
+  color: #1544ae;
+  border-color: #5a7fcf;
+  background: #e3edff;
+}
+
+.period-option input {
+  margin: 0;
+  accent-color: #164dce;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric-card, .chart-panel {
+  border: 1px solid #d5e1ef;
+  border-radius: 15px;
+  background: white;
+}
+
+.metric-card {
+  min-width: 0;
+  padding: 13px 17px;
+  border-top: 3px solid var(--series-color);
+}
+
+.metric-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ticker {
+  color: #4e627d;
+  font-size: 0.76rem;
+}
+
+.performance {
+  margin: 5px 0 0;
+  color: var(--series-color);
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.relative, .chart-heading p {
+  margin: 2px 0 0;
+  color: #40546c;
+  font-size: 0.84rem;
+}
+
+.chart-panel {
+  min-width: 0;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.chart-heading {
+  padding: 14px 17px 0;
+}
+
+.chart-heading h2, .notice h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.data-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 13px 0 0;
+  color: #40546c;
+  font-size: 0.82rem;
+}
+
+.data-details strong {
+  margin-right: 7px;
+  color: #203c5b;
+}
+
+.notice {
+  margin-bottom: 14px;
+  border: 1px solid #dcbb73;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #63430b;
+  background: #fff6da;
+}
+
+.notice-error {
+  color: #8f251f;
+  border-color: #e6b8b4;
+  background: #fff5f4;
+}
+
+.notice p {
+  margin: 4px 0 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .shell {
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .metric-card {
+    padding: 9px 13px;
+  }
+}
+
+@media (max-width: 370px) {
+  .period-selector legend {
+    float: none;
+  }
+}
+
+.notice ul {
+  margin: 0;
+  padding-left: 18px;
+}
